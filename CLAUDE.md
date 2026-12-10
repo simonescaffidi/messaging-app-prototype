@@ -26,3 +26,8 @@ A ogni nuova funzione o modifica visibile aggiorna nello stesso lavoro:
 2. Sito di presentazione in tutte le lingue (`tools/build-site.js` → `site/`).
 3. Dizionari webapp (`public/i18n*.js`) e, se toccati, `mobile/src/dicts.json`.
 Footer con "Powered by www.simonescaffidi.it".
+
+## App mobile (Expo SDK 54) – errori da non ripetere
+- La splash va configurata col plugin `expo-splash-screen` in `mobile/app.json` (non con la chiave legacy `splash`): senza, la build Android fallisce con `drawable/splashscreen_logo not found`.
+- Prima di lanciare una build EAS verifica in locale con `CI=1 npx expo prebuild -p android --no-install` in una copia in `~/Claude/workspace/`.
+- Build e invio da Mac: `cd ~/Claude/progetti/securmy/mobile && eas build -p android --profile preview` (APK, poi aggiornare il redirect `/download/android` in `server.js`); iOS: `eas build -p ios --profile production --auto-submit` (TestFlight).
