@@ -28,7 +28,7 @@ export const Input = React.forwardRef(({ style, ...p }, ref) => (
   <TextInput ref={ref} placeholderTextColor={T.dim} autoCapitalize="none" autoCorrect={false} style={[s.input, style]} {...p} />
 ));
 export const Card = ({ children, style }) => <View style={[s.card, style]}>{children}</View>;
-export const Row = ({ children, style }) => <View style={[{ flexDirection: "row", alignItems: "center", gap: 8 }, style]}>{children}</View>;
+export const Row = ({ children, style }) => <View style={[{ flexDirection: "row", alignItems: "center", gap: 12 }, style]}>{children}</View>;
 export const Sheet = ({ visible, onClose, children, title }) => (
   <Modal visible={visible} transparent animationType="slide" onRequestClose={onClose}>
     <Pressable style={s.backdrop} onPress={onClose} />
@@ -38,8 +38,8 @@ export const Sheet = ({ visible, onClose, children, title }) => (
     </View>
   </Modal>
 );
-export const Segments = ({ items, value, onChange }) => (
-  <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ flexGrow: 0, marginBottom: 12 }}>
+export const Segments = ({ items, value, onChange, style }) => (
+  <ScrollView horizontal showsHorizontalScrollIndicator={false} style={[{ flexGrow: 0, marginBottom: 20 }, style]}>
     {items.map(([id, label]) => (
       <Pressable key={id} onPress={() => onChange(id)} style={[s.seg, value === id && s.segOn]}>
         <Text style={{ color: value === id ? "#fff" : T.dim, fontWeight: "600" }}>{label}</Text>
@@ -72,12 +72,12 @@ export const s = StyleSheet.create({
   h1: { color: T.text, fontSize: 26, fontWeight: "700", marginBottom: 8 },
   h2: { color: T.text, fontSize: 18, fontWeight: "700", marginVertical: 8 },
   p: { color: T.text, fontSize: 15, lineHeight: 21, marginBottom: 8 },
-  btn: { backgroundColor: T.panel2, borderColor: T.border, borderWidth: 1, borderRadius: 10, paddingVertical: 12, paddingHorizontal: 16, alignItems: "center", marginVertical: 4 },
+  btn: { backgroundColor: T.panel2, borderColor: T.border, borderWidth: 1, borderRadius: 10, paddingVertical: 14, paddingHorizontal: 16, alignItems: "center", marginVertical: 8 },
   btnPrimary: { backgroundColor: T.accent, borderColor: T.accent },
   btnDanger: { backgroundColor: T.danger, borderColor: T.danger },
   btnText: { color: T.text, fontWeight: "600", fontSize: 15 },
-  input: { backgroundColor: T.panel, borderColor: T.border, borderWidth: 1, borderRadius: 10, color: T.text, paddingHorizontal: 12, paddingVertical: 11, fontSize: 16, marginVertical: 5 },
-  card: { backgroundColor: T.panel, borderColor: T.border, borderWidth: 1, borderRadius: 12, padding: 12, marginVertical: 5 },
+  input: { backgroundColor: T.panel, borderColor: T.border, borderWidth: 1, borderRadius: 10, color: T.text, paddingHorizontal: 14, paddingVertical: 13, fontSize: 16, marginVertical: 8 },
+  card: { backgroundColor: T.panel, borderColor: T.border, borderWidth: 1, borderRadius: 12, padding: 14, marginVertical: 8 },
   backdrop: { flex: 1, backgroundColor: "rgba(0,0,0,0.55)" },
   sheet: { backgroundColor: T.panel, maxHeight: "85%", borderTopLeftRadius: 18, borderTopRightRadius: 18, padding: 16, paddingBottom: 30 },
   seg: { paddingHorizontal: 14, paddingVertical: 8, borderRadius: 18, backgroundColor: T.panel, marginRight: 8, borderWidth: 1, borderColor: T.border },

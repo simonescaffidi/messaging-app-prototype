@@ -76,7 +76,7 @@ export default function AuthScreen() {
   return (
     <Screen scroll>
       <KeyboardAvoidingView behavior={Platform.OS === "ios" ? "padding" : undefined}>
-        <View style={{ alignItems: "center", marginVertical: 12 }}>
+        <View style={{ alignItems: "center", marginTop: 24, marginBottom: 28 }}>
           <Image source={require("../../assets/icon.png")} style={{ width: 84, height: 84, borderRadius: 20 }} />
           <H1 style={{ marginTop: 8 }}>{t("appTitle")}</H1>
         </View>
@@ -97,12 +97,12 @@ export default function AuthScreen() {
             <Input placeholder={t("loginPassLabel")} value={password} onChangeText={setPassword} secureTextEntry textContentType={mode === "register" ? "newPassword" : "password"} />
             {need2fa && mode === "login" ? <Input placeholder={t("tfaCodeLabel")} value={totp} onChangeText={setTotp} keyboardType="number-pad" maxLength={6} /> : null}
             {mode === "login" && bioOk ? (
-              <Row style={{ marginVertical: 6 }}><Switch value={remember} onValueChange={setRemember} /><Text style={{ color: T.dim, flex: 1 }}>{t("mRememberBio")}</Text></Row>
+              <Row style={{ marginVertical: 12 }}><Switch value={remember} onValueChange={setRemember} /><Text style={{ color: T.dim, flex: 1 }}>{t("mRememberBio")}</Text></Row>
             ) : null}
             {mode === "register" ? (
               <>
-                <Row style={{ marginVertical: 4 }}><Switch value={cover} onValueChange={setCover} /><Text style={{ color: T.dim, flex: 1 }}>{t("regCoverLabel")}</Text></Row>
-                <Row style={{ marginVertical: 4 }}>
+                <Row style={{ marginVertical: 10 }}><Switch value={cover} onValueChange={setCover} /><Text style={{ color: T.dim, flex: 1 }}>{t("regCoverLabel")}</Text></Row>
+                <Row style={{ marginVertical: 10, marginBottom: 16 }}>
                   <Switch value={terms} onValueChange={setTerms} />
                   <Text style={{ color: T.dim, flex: 1 }}>{t("regTermsLabel")}{" "}
                     <Text style={{ color: T.accent }} onPress={() => Linking.openURL(legalUrl("terms.html"))}>{t("termsLinkText")}</Text>{" · "}
@@ -112,12 +112,12 @@ export default function AuthScreen() {
             ) : null}
             <Button kind="primary" title={mode === "login" ? t("btnLogin") : t("btnRegister")} onPress={mode === "login" ? doLogin : doRegister} busy={busy} />
             {mode === "login" && saved ? <Button title={t("btnBiometricLogin")} onPress={doBio} busy={busy} /> : null}
-            {mode === "login" ? <Text style={{ color: T.accent, textAlign: "center", marginTop: 10 }} onPress={() => { setMode("forgot"); setMsg(""); }}>{t("forgotLink")}</Text> : null}
+            {mode === "login" ? <Text style={{ color: T.accent, textAlign: "center", marginTop: 16, paddingVertical: 6 }} onPress={() => { setMode("forgot"); setMsg(""); }}>{t("forgotLink")}</Text> : null}
           </>
         )}
         {msg ? <P error={!/^✓|inviat|sent/i.test(msg)} dim style={{ marginTop: 10 }}>{msg}</P> : null}
 
-        <Segments items={LANGS.map((l) => [l, LANG_NAMES[l]])} value={getLang()} onChange={setLang} />
+        <Segments style={{ marginTop: 32 }} items={LANGS.map((l) => [l, LANG_NAMES[l]])} value={getLang()} onChange={setLang} />
       </KeyboardAvoidingView>
     </Screen>
   );
