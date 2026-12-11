@@ -1156,7 +1156,7 @@ app.post("/api/p2p/:id/answer", (req, res) => {
 // quindi si limitano le richieste per IP (60/ora) per non consumare la quota del relay.
 // Link stabile di download Android: la destinazione si cambia con ANDROID_APK_URL (senza ripubblicare il sito).
 app.get("/download/android", (_req, res) => {
-  res.redirect(302, process.env.ANDROID_APK_URL || "https://expo.dev/artifacts/eas/xF8Nmks-C7SAItaNIJQtJryUEjz2t3f1C7TnKY3HEGE.apk");
+  res.redirect(302, process.env.ANDROID_APK_URL || "https://expo.dev/artifacts/eas/TF0BGaOad5PLxIUUmWz7jW1_mJkeoxGAYkZFQ1LsmZY.apk");
 });
 const iceHits = new Map();
 app.get("/api/ice", async (req, res) => {
